@@ -34,6 +34,10 @@ Route::middleware('auth')->group(function () {
 
     Route::resource('ideas', IdeaController::class)->except(['index']);
     Route::get('ideas/{idea}/delete', [IdeaController::class, 'showDelete'])->name('ideas.showDelete');
+
+    Route::get('/admin', function () {
+        return 'Private security page';
+    })->name('admin')->can('view-admin');
 });
 
 // Public pages routes

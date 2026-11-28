@@ -37,6 +37,10 @@
                         <!-- Authenticated Links -->
                         <x-navlink href="{{ route('home') }}">Ideas</x-navlink>
                         <x-navlink href="{{ route('ideas.create') }}">New Idea</x-navlink>
+
+                        @can('view-admin')
+                            <x-navlink href="{{ route('admin') }}">Admin</x-navlink>
+                        @endcan
                     @endauth
 
                     <x-navlink href="{{ route('about') }}">About Us</x-navlink>

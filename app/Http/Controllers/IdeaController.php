@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Idea;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Session;
 
 class IdeaController extends Controller
@@ -26,6 +27,8 @@ class IdeaController extends Controller
     public function create()
     {
         //
+        Gate::authorize('create', Idea::class);
+
         return view('pages.ideas.create');
     }
 
@@ -55,6 +58,8 @@ class IdeaController extends Controller
      */
     public function show(Idea $idea)
     {
+        Gate::authorize('view', $idea);
+
         return view('pages.ideas.show', compact('idea'));
     }
 
@@ -63,6 +68,8 @@ class IdeaController extends Controller
      */
     public function edit(Idea $idea)
     {
+        Gate::authorize('update', $idea);
+
         return view('pages.ideas.edit', compact('idea'));
     }
 
@@ -77,6 +84,7 @@ class IdeaController extends Controller
             'description' => 'required|string',
         ]);
 
+        Gate::authorize('update', $idea);
         $idea->update([
             'title' => $request->title,
             'description' => $request->description,
@@ -92,6 +100,7 @@ class IdeaController extends Controller
      */
     public function destroy(Idea $idea)
     {
+        Gate::authorize('delete', $idea);
         $message = "Idea \"{$idea->title}\" deleted successfully.";
         $idea->delete();
 
@@ -105,6 +114,8 @@ class IdeaController extends Controller
      */
     public function showDelete(Idea $idea)
     {
+        Gate::authorize('delete', $idea);
+
         return view('pages.ideas.delete', compact('idea'));
     }
 }
