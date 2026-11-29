@@ -19,9 +19,16 @@ class AuthController extends Controller
      */
     public function login(Request $request)
     {
+        $request->validate([
+            'email' => 'required|string|email|max:255',
+            'password' => 'required|string|min:8',
+            'remember' => 'nullable|in:on,off',
+        ]);
+
+        $remember = $request->input('remember') === 'on';
         $credentials = $request->only('email', 'password');
 
-        if (Auth::attempt($credentials)) {
+        if (Auth::attempt($credentials, $remember)) {
             return redirect()->route('home');
         }
 

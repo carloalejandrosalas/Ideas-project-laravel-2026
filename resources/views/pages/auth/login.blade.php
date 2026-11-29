@@ -19,8 +19,9 @@
         @csrf
         <x-text-input label="Email" name="email" type="email" />
         <x-text-input label="Password" name="password" type="password" />
+        <x-checkbox name="remember" label="Remember Me" />
         <x-button variant="link" type="button" onclick="window.location='{{ route('request.reset') }}'">Forgot
-            the password?</x-button>
+            your password?</x-button>
         <br>
         <x-button variant="primary" type="submit">Login</x-button>
     </form>

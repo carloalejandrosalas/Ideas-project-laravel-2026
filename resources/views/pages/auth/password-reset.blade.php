@@ -1,4 +1,4 @@
-<x-layout title="Reset Password">
+<x-layout title="Reset Password" backRoute="login">
     <form action="{{ route('request.password.link') }}" method="POST">
         @csrf
         <x-text-input label="Email" name="email" type="email" />

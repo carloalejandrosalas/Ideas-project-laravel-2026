@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Idea;
+use App\Notifications\IdeaPublished;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Gate;
@@ -43,10 +44,12 @@ class IdeaController extends Controller
             'description' => 'required|string',
         ]);
 
-        Auth::user()->ideas()->create([
+        $newIdea = Auth::user()->ideas()->create([
             'title' => $request->title,
             'description' => $request->description,
         ]);
+
+        Auth::user()->notify(new IdeaPublished($newIdea));
 
         Session::flash('success', 'Idea created successfully.');
 

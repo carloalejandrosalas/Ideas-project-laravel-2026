@@ -48,7 +48,3 @@ Route::get('/contact', function () {
 Route::get('/about', function () {
     return view('pages.about');
 })->name('about');
-
-Route::get('*', function () {
-    return redirect()->route('welcome');
-});
