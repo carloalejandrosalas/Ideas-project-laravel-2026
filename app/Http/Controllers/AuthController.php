@@ -83,14 +83,21 @@ class AuthController extends Controller
      */
     public function register(Request $request)
     {
+        $request->validate([
+            'name' => 'required|string|max:255',
+            'email' => 'required|string|email|max:255|unique:users,email',
+            'password' => 'required|string|min:8',
+            'confirmPassword' => 'required|string|same:password',
+        ]);
+
         $credentials = $request->only('name', 'email', 'password');
         $credentials['password'] = bcrypt($credentials['password']);
         $user = User::create($credentials);
 
-        // Store user data in session
-        Session::put('user_id', $user->id);
-        Session::put('user_name', $user->name);
+        // Attempt to log in the newly registered user
+        Auth::login($user);
 
+        // Redirect to the home page after successful registration and login.
         return redirect()->route('home');
     }
 
