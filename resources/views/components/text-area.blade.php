@@ -7,5 +7,10 @@
             @endif
         </label>
         <textarea {{ $attributes->merge(['class' => 'bg-gray-100 border border-gray-300 rounded p-2 rounded-lg']) }}>{{ $slot }}</textarea>
+        <span class="text-red-500 text-sm">
+            @error($attributes->get('name'))
+                {{ $message }}
+            @enderror
+        </span>
     </div>
 </div>

@@ -1,5 +1,5 @@
 <x-layout title="Edit Idea" backRoute="ideas.show" :backRouteParams="[$idea->id]">
-    <form action="{{ route('ideas.update', $idea) }}" method="POST">
+    <form action="{{ route('ideas.update', $idea) }}" method="POST" novalidate>
         @csrf
         @method('PUT')
         <x-text-input label="Title" type="text" name="title" id="title" value="{{ $idea->title }}" required />
