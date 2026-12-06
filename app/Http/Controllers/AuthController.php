@@ -2,11 +2,13 @@
 
 namespace App\Http\Controllers;
 
+use App\Mail\PasswordResetLink;
 use App\Models\PasswordResetToken;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Session;
 use Illuminate\Support\Str;
 
@@ -174,21 +176,20 @@ class AuthController extends Controller
         $token = Str::random(60);
 
         // Send password reset email
-        PasswordResetToken::create([
+        PasswordResetToken::upsert([
             'email' => $email,
             'token' => $token,
             'expires_at' => now()->addHours(24),
-        ]);
+        ], ['email'], ['token', 'expires_at']);
 
-        // TODO allow sending password reset email in production environment only.
-        // Mail::to($email)->send(new PasswordResetMail($token));
+        Mail::to($email)->send(new PasswordResetLink($token));
 
-        Session::flash('success', 'Password reset link generated successfully.');
+        Session::flash('success', 'We have emailed your password reset link!');
 
         return redirect()->route('login');
     }
 
-    public function showNewPasswordForm(Request $request, $token)
+    public function showNewPasswordForm(PasswordResetToken $token)
     {
         Session::put('password_reset_token', $token);
 
@@ -204,7 +205,7 @@ class AuthController extends Controller
 
         $token = Session::get('password_reset_token');
 
-        $passwordReset = PasswordResetToken::where('token', $token)->first();
+        $passwordReset = PasswordResetToken::where('token', $token->token)->first();
         $invalidOrExpiredMessage = 'The password reset token is invalid or has expired.';
 
         if (! $passwordReset) {
